@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Download Interceptor",
+  "version": "0.1",
+  "description": "Sends downloads to local Rust downloader",
+  "permissions": [
+    "downloads",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Download Interceptor"
+  }
+}
