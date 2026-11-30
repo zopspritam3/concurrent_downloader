@@ -1,5 +1,9 @@
+mod downloader;
+mod errors;
 mod file_reader;
+mod structs;
 
-fn main() {
+#[tokio::main]
+async fn main() {
     println!("Hello, world!");
 }
