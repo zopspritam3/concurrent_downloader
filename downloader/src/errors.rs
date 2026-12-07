@@ -10,4 +10,5 @@ pub enum ErrorHandler {
     ErrorReadingChunk,
     FileWriteError,
     FileFlushError,
+    SerializationError,
 }

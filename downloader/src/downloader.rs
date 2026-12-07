@@ -9,7 +9,7 @@ pub async fn downloader(
     date: String,
     item: DownloadItem,
     home_path: String,
-) -> Result<String, ErrorHandler> {
+) -> Result<(String, DownloadItem), ErrorHandler> {
     let response = reqwest::get(&item.url)
         .await
         .map_err(|_| ErrorHandler::DownloadStartError)?;
@@ -20,7 +20,7 @@ pub async fn downloader(
 
     let mut path_to_create = PathBuf::from(&home_path);
     path_to_create.push("downloads");
-    path_to_create.push(date);
+    path_to_create.push(date.clone());
 
     fs::create_dir_all(&path_to_create)
         .await
@@ -44,5 +44,5 @@ pub async fn downloader(
         .await
         .map_err(|_| ErrorHandler::FileFlushError)?;
 
-    Ok(item.url)
+    Ok((date, item))
 }
